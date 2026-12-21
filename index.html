@@ -20,7 +20,10 @@
         document.documentElement.classList.add("light-theme");
       }
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Barış Coşkun | Software Developer</title>
 
     <!-- SEO: Canonical & Dil Alternatifleri -->
@@ -82,20 +85,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://img.icons8.com/color/48/source-code.png"
-    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
   </head>
   <body>
     <video
@@ -103,14 +100,15 @@
       muted
       loop
       playsinline
-      poster="assets/poster.jpg"
+      preload="none"
+      poster="assets/poster.webp"
+      data-src="assets/Background.mp4"
       id="bg-video"
-    >
-      <source src="assets/Background.mp4" type="video/mp4" />
-    </video>
+      aria-hidden="true"
+    ></video>
 
     <div class="main-container">
-      <nav class="sidebar">
+      <nav class="sidebar" aria-label="Ana menü">
         <div class="sidebar-top-row">
           <div class="profile-header">
             <h2>Barış Coşkun</h2>
@@ -119,15 +117,15 @@
           </div>
 
           <div class="lang-switcher">
-            <a href="index.html" class="lang-btn active">TR</a>
-            <a href="en.html" class="lang-btn">EN</a>
+            <a href="index.html" class="lang-btn active" aria-current="page">TR</a>
+            <a href="en.html" class="lang-btn" hreflang="en" lang="en">EN</a>
             <button
               id="theme-toggle"
               class="theme-btn"
               title="Temayı Değiştir"
               aria-label="Temayı Değiştir"
             >
-              <i class="fa-solid fa-moon"></i>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
             </button>
           </div>
         </div>
@@ -135,23 +133,27 @@
         <ul class="nav-links">
           <li>
             <a href="#hero" class="active"
-              ><i class="fa-solid fa-house"></i> Ana Sayfa</a
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg> Ana Sayfa</a
             >
           </li>
           <li>
-            <a href="#hakkimda"><i class="fa-solid fa-user"></i> Hakkımda</a>
+            <a href="#hakkimda"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg> Hakkımda</a
+            >
           </li>
           <li>
-            <a href="#projeler"><i class="fa-solid fa-code"></i> Projeler</a>
+            <a href="#projeler"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"></use></svg> Projeler</a
+            >
           </li>
           <li>
             <a href="#hedefler"
-              ><i class="fa-solid fa-bullseye"></i> Hedefler</a
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bullseye"></use></svg> Hedefler</a
             >
           </li>
           <li>
             <a href="#iletisim"
-              ><i class="fa-solid fa-envelope"></i> İletişim</a
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#envelope"></use></svg> İletişim</a
             >
           </li>
         </ul>
@@ -162,7 +164,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="cv-btn"
-            ><i class="fa-solid fa-file-pdf"></i> CV İNDİR</a
+            ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-pdf"></use></svg> CV İNDİR</a
           >
         </div>
       </nav>
@@ -177,21 +179,56 @@
               <span class="sr-only"
                 >Merhaba, Ben Barış, Yazılım Geliştiricisiyim.</span
               >
-              <span id="typing-text" aria-hidden="true"></span>
+              <span id="typing-text" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
             </h1>
-            <span class="cursor" aria-hidden="true">|</span>
           </div>
-          <a
-            href="assets/BARIŞ_COŞKUN_CV_TR.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cv-btn mobile-cv-btn"
-            ><i class="fa-solid fa-file-pdf"></i> CV İNDİR</a
-          >
+
+          <div class="hero-cta">
+            <a href="#iletisim" class="btn-primary"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper-plane"></use></svg> İletişime Geç</a
+            >
+            <a href="#projeler" class="btn-ghost"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"></use></svg> Projelerim</a
+            >
+            <a
+              href="assets/BARIŞ_COŞKUN_CV_TR.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost mobile-cv-btn"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-pdf"></use></svg> CV İndir</a
+            >
+          </div>
+
+          <div class="hero-socials">
+            <a
+              href="https://www.linkedin.com/in/bariscoskun441/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn"
+              aria-label="LinkedIn"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg
+            ></a>
+            <a
+              href="https://github.com/bariscoskunl"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub"
+              aria-label="GitHub"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg
+            ></a>
+            <a
+              href="https://medium.com/@bariscoskun441"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Medium"
+              aria-label="Medium"
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#medium"></use></svg
+            ></a>
+          </div>
 
           <a href="#hakkimda" class="scroll-indicator">
             <p>Aşağı Kaydır</p>
-            <i class="fa-solid fa-arrow-down-long"></i>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down-long"></use></svg>
           </a>
           <!-- STATS -->
           <div class="stats-row">
@@ -218,13 +255,18 @@
           <h1 class="section-title">Hakkımda</h1>
           <div class="about-grid">
             <div class="about-main">
-              <img
-                src="assets/IMG.jpg"
-                alt="Barış Coşkun"
-                class="main-avatar"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcset="assets/avatar.webp" type="image/webp" />
+                <img
+                  src="assets/avatar.jpg"
+                  alt="Barış Coşkun"
+                  class="main-avatar"
+                  width="180"
+                  height="180"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <p>
                 <strong>Backend odaklı</strong> bir yazılım geliştiricisi olarak,
                 kendimi her zaman geliştirmeye ve yeniliklere adapte olmaya
@@ -232,10 +274,14 @@
                 sürdürülebilir ve çözüm odaklı sistemler inşa etme tutkusuyla
                 hareket ediyorum.
               </p>
+              <p class="about-location">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#location-dot"></use></svg>
+                Antalya, Türkiye
+              </p>
             </div>
             <div class="about-features">
               <div class="feature-item">
-                <i class="fa-solid fa-bolt"></i>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bolt"></use></svg>
                 <div>
                   <h3>Öğrenme Azmi</h3>
                   <p>
@@ -245,7 +291,7 @@
                 </div>
               </div>
               <div class="feature-item">
-                <i class="fa-solid fa-gears"></i>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gears"></use></svg>
                 <div>
                   <h3>Teknik Yaklaşım</h3>
                   <p>
@@ -255,7 +301,7 @@
                 </div>
               </div>
               <div class="feature-item">
-                <i class="fa-solid fa-brain"></i>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#brain"></use></svg>
                 <div>
                   <h3>Problem Çözme</h3>
                   <p>
@@ -274,94 +320,110 @@
             Kullandığım teknolojiler ve ürettiğim sistemler.
           </p>
 
-          <div class="tech-grid">
-            <div class="tech-badge">
-              <i class="fa-brands fa-microsoft" style="color: #7aa2f7"></i>
-              <span>C# / .NET</span>
-              <span class="tech-level high">İleri</span>
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h3 class="skill-group-title">Backend</h3>
+              <div class="tech-grid">
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #7aa2f7"><use href="assets/icons.svg#microsoft"></use></svg>
+                  <span>C# / .NET</span>
+                  <span class="tech-level high">İleri</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #bb9af7"><use href="assets/icons.svg#server"></use></svg>
+                  <span>ASP.NET Core</span>
+                  <span class="tech-level high">İleri</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #7aa2f7"><use href="assets/icons.svg#circle-nodes"></use></svg>
+                  <span>REST API</span>
+                  <span class="tech-level high">İleri</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #4ade80"><use href="assets/icons.svg#key"></use></svg>
+                  <span>JWT / Auth</span>
+                  <span class="tech-level high">İleri</span>
+                </div>
+              </div>
             </div>
 
-            <div class="tech-badge">
-              <i class="fa-solid fa-server" style="color: #bb9af7"></i>
-              <span>ASP.NET Core</span>
-              <span class="tech-level high">İleri</span>
+            <div class="skill-group">
+              <h3 class="skill-group-title">Veritabanı</h3>
+              <div class="tech-grid">
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #7aa2f7"><use href="assets/icons.svg#database"></use></svg>
+                  <span>SQL Server</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #bb9af7"><use href="assets/icons.svg#layer-group"></use></svg>
+                  <span>Entity Framework</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+              </div>
             </div>
 
-            <div class="tech-badge">
-              <i class="fa-solid fa-circle-nodes" style="color: #7aa2f7"></i>
-              <span>REST API</span>
-              <span class="tech-level high">İleri</span>
+            <div class="skill-group">
+              <h3 class="skill-group-title">Mimari & Test</h3>
+              <div class="tech-grid">
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #bb9af7"><use href="assets/icons.svg#sitemap"></use></svg>
+                  <span>Clean Architecture</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #4ade80"><use href="assets/icons.svg#vial-circle-check"></use></svg>
+                  <span>Unit Test (xUnit)</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+              </div>
             </div>
 
-            <div class="tech-badge">
-              <i class="fa-solid fa-key" style="color: #4ade80"></i>
-              <span>JWT / Auth</span>
-              <span class="tech-level high">İleri</span>
+            <div class="skill-group">
+              <h3 class="skill-group-title">Araçlar</h3>
+              <div class="tech-grid">
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: var(--text-bright)"><use href="assets/icons.svg#github"></use></svg>
+                  <span>Git / GitHub</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #ff9e64"><use href="assets/icons.svg#vial"></use></svg>
+                  <span>Postman</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #85ea2d"><use href="assets/icons.svg#file-code"></use></svg>
+                  <span>Swagger</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+              </div>
             </div>
 
-            <div class="tech-badge">
-              <i class="fa-solid fa-database" style="color: #7aa2f7"></i>
-              <span>SQL Server</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-solid fa-layer-group" style="color: #bb9af7"></i>
-              <span>Entity Framework</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-brands fa-github" style="color: var(--text-bright)"></i>
-              <span>Git / GitHub</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-solid fa-vial" style="color: #ff9e64"></i>
-              <span>Postman</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-brands fa-html5" style="color: #e06c75"></i>
-              <span>HTML / CSS</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-brands fa-js" style="color: #e5c07b"></i>
-              <span>JavaScript</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-solid fa-sitemap" style="color: #bb9af7"></i>
-              <span>Clean Architecture</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-solid fa-vial-circle-check" style="color: #4ade80"></i>
-              <span>Unit Test (xUnit)</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-solid fa-file-code" style="color: #85ea2d"></i>
-              <span>Swagger</span>
-              <span class="tech-level mid">Orta</span>
-            </div>
-
-            <div class="tech-badge">
-              <i class="fa-brands fa-react" style="color: #61dafb"></i>
-              <span>React</span>
-              <span class="tech-level low">Başlangıç</span>
+            <div class="skill-group skill-group-wide">
+              <h3 class="skill-group-title">Frontend</h3>
+              <div class="tech-grid">
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #e06c75"><use href="assets/icons.svg#html5"></use></svg>
+                  <span>HTML / CSS</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #e5c07b"><use href="assets/icons.svg#js"></use></svg>
+                  <span>JavaScript</span>
+                  <span class="tech-level mid">Orta</span>
+                </div>
+                <div class="tech-badge">
+                  <svg class="icon" aria-hidden="true" style="color: #61dafb"><use href="assets/icons.svg#react"></use></svg>
+                  <span>React</span>
+                  <span class="tech-level low">Başlangıç</span>
+                </div>
+              </div>
             </div>
           </div>
 
           <h2 class="projects-sub-title">
-            <i class="fa-solid fa-code"></i> Projelerim
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code"></use></svg> Projelerim
           </h2>
           <div class="projects-grid" id="projects-grid-tr"></div>
           <div class="section-footer">
@@ -370,45 +432,91 @@
               target="_blank"
               rel="noopener noreferrer"
               class="pill-btn"
-              ><i class="fa-brands fa-github"></i> Tüm Projeleri Gör</a
+              ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg> Tüm Projeleri Gör</a
             >
           </div>
         </section>
 
         <section id="hedefler" class="page-section">
           <h1 class="section-title">Gelecek Hedeflerim</h1>
-          <div class="goals-grid">
-            <div class="goal-card">
-              <i class="fa-solid fa-code-merge"></i>
-              <h3>Teknik Derinlik</h3>
-              <p>
-                .NET uzmanlığımı <b>React</b> ile birleştirerek Full-Stack
-                yetkinliğimi en üst seviyeye taşımak.
-              </p>
-            </div>
-            <div class="goal-card">
-              <i class="fa-solid fa-server"></i>
-              <h3>Mimari & DevOps</h3>
-              <p>
-                <b>Docker</b> ve <b>Azure</b> üzerinde uzmanlaşarak bulut
-                tabanlı mikroservislere hakim olmak.
-              </p>
-            </div>
-            <div class="goal-card">
-              <i class="fa-solid fa-microchip"></i>
-              <h3>Yapay Zeka (AI)</h3>
-              <p>
-                Geliştirme süreçlerime <b>AI araçlarını</b> entegre edip yapay
-                zeka destekli çözümler üretmek.
-              </p>
-            </div>
-            <div class="goal-card">
-              <i class="fa-solid fa-pen-nib"></i>
-              <h3>İçerik Üretimi</h3>
-              <p>
-                2027 sonuna kadar Medium'da <b>10 teknik makale</b> yayınlamak ve
-                GitHub'a <b>10 tam proje</b> eklemek.
-              </p>
+          <p class="section-slogan">Önümüzdeki dönem için yol haritam.</p>
+          <ol class="roadmap">
+            <li class="roadmap-item">
+              <span class="roadmap-num">01</span>
+              <div class="roadmap-card">
+                <div class="roadmap-head">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#code-merge"></use></svg>
+                  <h3>Teknik Derinlik</h3>
+                </div>
+                <p>
+                  .NET uzmanlığımı <b>React</b> ile birleştirerek Full-Stack
+                  yetkinliğimi en üst seviyeye taşımak.
+                </p>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-num">02</span>
+              <div class="roadmap-card">
+                <div class="roadmap-head">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#server"></use></svg>
+                  <h3>Mimari & DevOps</h3>
+                </div>
+                <p>
+                  <b>Docker</b> ve <b>Azure</b> üzerinde uzmanlaşarak bulut
+                  tabanlı mikroservislere hakim olmak.
+                </p>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-num">03</span>
+              <div class="roadmap-card">
+                <div class="roadmap-head">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#microchip"></use></svg>
+                  <h3>Yapay Zeka (AI)</h3>
+                </div>
+                <p>
+                  Geliştirme süreçlerime <b>AI araçlarını</b> entegre edip yapay
+                  zeka destekli çözümler üretmek.
+                </p>
+              </div>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-num">04</span>
+              <div class="roadmap-card">
+                <div class="roadmap-head">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pen-nib"></use></svg>
+                  <h3>İçerik Üretimi</h3>
+                </div>
+                <p>
+                  2027 sonuna kadar Medium'da <b>10 teknik makale</b> yayınlamak
+                  ve GitHub'a <b>10 tam proje</b> eklemek.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="posts-block">
+            <h2 class="projects-sub-title">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#medium"></use></svg> Medium'daki Yazılarım
+            </h2>
+            <div class="posts-grid" id="medium-posts">
+              <a
+                class="post-card post-empty"
+                href="https://medium.com/@bariscoskun441"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="post-meta">Yakında</span>
+                <h3>İlk teknik yazılarım hazırlanıyor</h3>
+                <p>
+                  .NET, backend mimarisi ve test üzerine yazılar için Medium
+                  profilimi takip edebilirsiniz.
+                </p>
+                <span class="post-link"
+                  >Medium profilim
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right-from-square"></use></svg
+                ></span>
+              </a>
             </div>
           </div>
         </section>
@@ -446,6 +554,7 @@
                   name="email"
                   placeholder="ornek@mail.com"
                   autocomplete="email"
+                  inputmode="email"
                   required
                 />
               </div>
@@ -460,7 +569,7 @@
                 ></textarea>
               </div>
               <button type="submit" class="form-submit-btn">
-                <i class="fa-solid fa-paper-plane"></i> Mesaj Gönder
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper-plane"></use></svg> Mesaj Gönder
               </button>
             </form>
           </div>
@@ -472,26 +581,40 @@
                 href="https://www.linkedin.com/in/bariscoskun441/"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="LinkedIn" aria-label="LinkedIn"
-                ><i class="fa-brands fa-linkedin"></i>
-              </a>
+                title="LinkedIn"
+                aria-label="LinkedIn"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"></use></svg
+              ></a>
               <a
                 href="https://github.com/bariscoskunl"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub" aria-label="GitHub"
-                ><i class="fa-brands fa-github"></i>
-              </a>
+                title="GitHub"
+                aria-label="GitHub"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"></use></svg
+              ></a>
               <a
                 href="https://medium.com/@bariscoskun441"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Medium" aria-label="Medium"
-                ><i class="fa-brands fa-medium"></i>
-              </a>
+                title="Medium"
+                aria-label="Medium"
+                ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#medium"></use></svg
+              ></a>
             </div>
           </div>
         </section>
+
+        <footer class="site-footer">
+          <p>
+            © <span class="footer-year">2026</span> Barış Coşkun · HTML, CSS
+            ve JavaScript ile geliştirildi.
+          </p>
+          <a href="#hero" class="back-to-top"
+            >Başa Dön
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg
+          ></a>
+        </footer>
       </main>
     </div>
 

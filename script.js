@@ -4,6 +4,9 @@ const projectsTR = [
     id: "recipe",
     title: "RecipeShare",
     tag: ".NET 8",
+    image: "assets/projects/recipeshare.svg",
+    imageAlt: "RecipeShare arayüz illüstrasyonu",
+    chips: ["Web API", "EF Core", "JWT", "AJAX", "N-Tier"],
     description: "Tarif paylaşımı, kullanıcı etkileşimi ve yorum süreçlerini yöneten Web API tabanlı platform.",
     modalTitle: "RecipeShare Detayları",
     tech: ".NET 8, ASP.NET Core Web API, ASP.NET Core MVC, Entity Framework Core, SQL Server, JWT, AJAX, Fetch API, N-Tier Architecture",
@@ -17,6 +20,9 @@ const projectsTR = [
     id: "frej",
     title: "Restoran Yönetim Sistemi",
     tag: "ASP.NET Core",
+    image: "assets/projects/restaurant.webp",
+    imageAlt: "Restoran Yönetim Sistemi menü ekranı",
+    chips: ["MVC", "Identity", "Repository", "EPPlus", "iTextSharp"],
     description: "Menü, ürün, sipariş, kullanıcı ve yönetici işlemlerini uçtan uca yöneten sistem.",
     modalTitle: "Restoran Yönetim Sistemi Detayları",
     tech: "ASP.NET Core 8, MVC, Entity Framework Core, SQL Server, Repository Pattern, Identity, Session, iTextSharp, EPPlus",
@@ -33,6 +39,9 @@ const projectsEN = [
     id: "recipe",
     title: "RecipeShare",
     tag: ".NET 8",
+    image: "assets/projects/recipeshare.svg",
+    imageAlt: "RecipeShare interface illustration",
+    chips: ["Web API", "EF Core", "JWT", "AJAX", "N-Tier"],
     description: "Web API-based platform for sharing recipes, user interaction and comments.",
     modalTitle: "RecipeShare Details",
     tech: ".NET 8, ASP.NET Core Web API, ASP.NET Core MVC, Entity Framework Core, SQL Server, JWT, AJAX, Fetch API, N-Tier Architecture",
@@ -46,6 +55,9 @@ const projectsEN = [
     id: "frej",
     title: "Restaurant Management System",
     tag: "ASP.NET Core",
+    image: "assets/projects/restaurant.webp",
+    imageAlt: "Restaurant Management System menu screen",
+    chips: ["MVC", "Identity", "Repository", "EPPlus", "iTextSharp"],
     description: "End-to-end system for managing menus, products, orders, users and admin operations.",
     modalTitle: "Restaurant Management System Details",
     tech: "ASP.NET Core 8, MVC, Entity Framework Core, SQL Server, Repository Pattern, Identity, Session, iTextSharp, EPPlus",
@@ -56,6 +68,14 @@ const projectsEN = [
     detailBtnText: "View Details",
   },
 ];
+
+// ===== SVG ICON HELPER =====
+const ICON_SPRITE = "assets/icons.svg";
+function icon(name, extraClass = "") {
+  return `<svg class="icon ${extraClass}" aria-hidden="true"><use href="${ICON_SPRITE}#${name}"></use></svg>`;
+}
+
+const isEnglishPage = document.documentElement.lang === "en";
 
 // ===== TYPING EFFECT =====
 const phraseTR = "Merhaba, Ben Barış, Yazılım Geliştiricisiyim.";
@@ -84,10 +104,35 @@ function type(element, phrase, index = 0) {
   }
 }
 
-// ===== VIDEO FADE-IN =====
+// ===== BACKGROUND VIDEO (desktop only, lazy) =====
+function shouldLoadVideo() {
+  const conn = navigator.connection || {};
+  const smallScreen = window.matchMedia("(max-width: 768px)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slowNet = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+  return !smallScreen && !reducedMotion && !slowNet;
+}
+
 function initVideoFadeIn() {
   const video = document.getElementById("bg-video");
   if (!video) return;
+
+  // Mobile / save-data / reduced motion: keep the lightweight poster only
+  if (!shouldLoadVideo() || !video.dataset.src) {
+    video.removeAttribute("autoplay");
+    video.classList.add("video-loaded");
+    document.body.classList.add("video-ready");
+    return;
+  }
+
+  const source = document.createElement("source");
+  source.src = video.dataset.src;
+  source.type = "video/mp4";
+  video.appendChild(source);
+  video.preload = "auto";
+  video.load();
+  const playPromise = video.play();
+  if (playPromise) playPromise.catch(() => {});
 
   const onVideoReady = () => {
     video.classList.add("video-loaded");
@@ -115,23 +160,37 @@ function renderProjects(projects, gridId) {
   const modalsContainer = document.getElementById("modals-container");
   if (!grid || !modalsContainer) return;
 
-  const isTR = !!textElementTR;
+  const isTR = !isEnglishPage;
   const closeLabel = isTR ? "Kapat" : "Close";
 
   projects.forEach((project, index) => {
+    const chips = (project.chips || []).map((c) => `<li>${c}</li>`).join("");
+    const cover = project.image
+      ? `<div class="p-cover"><img src="${project.image}" alt="${project.imageAlt || project.title}" width="800" height="450" loading="lazy" decoding="async" /></div>`
+      : "";
+
     // Create card
-    const card = document.createElement("div");
-    card.className = "p-card animate-on-scroll";
+    const card = document.createElement("article");
+    card.className = "p-card";
     card.style.animationDelay = `${index * 0.1}s`;
     card.innerHTML = `
-      <div class="p-header">
-        <h3>${project.title}</h3>
-        <span class="p-tag">${project.tag}</span>
+      ${cover}
+      <div class="p-body">
+        <div class="p-header">
+          <h3>${project.title}</h3>
+          <span class="p-tag">${project.tag}</span>
+        </div>
+        <p>${project.description}</p>
+        <ul class="p-chips" aria-label="${isTR ? "Teknolojiler" : "Technologies"}">${chips}</ul>
+        <div class="p-actions">
+          <button type="button" class="detail-btn" data-modal="modal-${project.id}">
+            ${project.detailBtnText}
+          </button>
+          <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="p-gh" title="${project.btnText}" aria-label="${project.title}: ${project.btnText}">
+            ${icon("github")}
+          </a>
+        </div>
       </div>
-      <p>${project.description}</p>
-      <button class="detail-btn" data-modal="modal-${project.id}">
-        ${project.detailBtnText}
-      </button>
     `;
     grid.appendChild(card);
 
@@ -145,11 +204,12 @@ function renderProjects(projects, gridId) {
     modal.innerHTML = `
       <div class="modal-content">
         <button type="button" class="close" data-modal-close="modal-${project.id}" aria-label="${closeLabel}">&times;</button>
+        ${project.image ? `<img class="modal-cover" src="${project.image}" alt="" width="800" height="450" loading="lazy" decoding="async" />` : ""}
         <h2 id="modal-${project.id}-title">${project.modalTitle}</h2>
         <p><strong>${isTR ? "Teknolojiler" : "Technologies"}:</strong> ${project.tech}</p>
         <p><strong>${isTR ? "Özellikler" : "Features"}:</strong> ${project.features}</p>
         <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="cv-btn">
-          <i class="fa-brands fa-github"></i> ${project.btnText}
+          ${icon("github")} ${project.btnText}
         </a>
       </div>
     `;
@@ -229,7 +289,7 @@ let scrollObserver = null;
 
 function initScrollAnimations() {
   const targets = document.querySelectorAll(
-    ".about-grid, .feature-item, .p-card, .goal-card, .tech-badge, .stat-item, .contact-form-wrapper, .section-title, .section-slogan, .stats-row, .goals-grid, .projects-grid, .projects-sub-title, .contact-socials, .typing-box, .status-badge, .scroll-indicator"
+    ".about-grid, .feature-item, .p-card, .skill-group, .tech-badge, .stat-item, .contact-form-wrapper, .section-title, .section-slogan, .stats-row, .roadmap-item, .projects-grid, .projects-sub-title, .post-card, .contact-socials, .typing-box, .status-badge, .hero-cta, .hero-socials, .scroll-indicator"
   );
 
   targets.forEach((el) => el.classList.add("animate-on-scroll"));
@@ -255,7 +315,9 @@ function initScrollAnimations() {
 
 // ===== NAV TRANSITION REPLAY =====
 function initNavTransitions() {
-  const navLinks = document.querySelectorAll(".nav-links a");
+  const navLinks = document.querySelectorAll(
+    '.nav-links a, .hero-cta a[href^="#"], .scroll-indicator, .back-to-top'
+  );
   const contentArea = document.querySelector(".content-area");
   if (!contentArea) return;
 
@@ -293,40 +355,7 @@ function initNavTransitions() {
   });
 }
 
-// ===== CLIPBOARD EMAIL + MAILTO HYBRID =====
-function initClipboardEmail() {
-  const mailButtons = document.querySelectorAll('a[href^="mailto:"]');
-  const isEN = document.documentElement.lang === "en";
-  const email = "bariscoskun441@gmail.com";
-
-  mailButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      // Orijinal tıklama davranışını geçici olarak yönetiyoruz
-      e.preventDefault();
-
-      // 1. Panoya kopyala
-      navigator.clipboard
-        .writeText(email)
-        .then(() => {
-          showToast(
-            isEN
-              ? "✓ Email copied & opening mail app!"
-              : "✓ E-posta kopyalandı & mail uygulaması açılıyor!"
-          );
-
-          // 2. Kısa bir gecikmeyle mail istemcisini tetikle
-          setTimeout(() => {
-            window.location.href = `mailto:${email}`;
-          }, 100);
-        })
-        .catch(() => {
-          // Fallback: Kopyalama başarısız olursa direkt aç
-          window.location.href = `mailto:${email}`;
-        });
-    });
-  });
-}
-
+// ===== TOAST =====
 function showToast(message) {
   // Remove existing toast if any
   const existingToast = document.querySelector(".toast-notification");
@@ -334,7 +363,7 @@ function showToast(message) {
 
   const toast = document.createElement("div");
   toast.className = "toast-notification";
-  toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${message}`;
+  toast.innerHTML = `${icon("circle-check")} ${message}`;
   document.body.appendChild(toast);
 
   // Trigger animation
@@ -366,7 +395,7 @@ function initContactForm() {
     // Disable button & show loading
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${isEN ? "Sending..." : "Gönderiliyor..."}`;
+      submitBtn.innerHTML = `${icon("spinner", "icon-spin")} ${isEN ? "Sending..." : "Gönderiliyor..."}`;
     }
 
     const formData = new FormData(form);
@@ -437,29 +466,24 @@ if (contentAreaEl) {
 
 // ===== THEME TOGGLE (Dark/Light) =====
 const themeToggleBtn = document.getElementById("theme-toggle");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyThemeUI(isLight) {
+  if (themeToggleBtn) {
+    const use = themeToggleBtn.querySelector("use");
+    if (use) use.setAttribute("href", `${ICON_SPRITE}#${isLight ? "sun" : "moon"}`);
+  }
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isLight ? "#f0f4fa" : "#0a0a12");
+}
 
 if (themeToggleBtn) {
-  const themeIcon = themeToggleBtn.querySelector("i");
+  // Tema sınıfı <head> içindeki küçük script ile boyamadan önce uygulanır
+  applyThemeUI(document.documentElement.classList.contains("light-theme"));
 
-  // 1. Ziyaretçinin daha önceki tercihini localStorage'dan al
-  const currentTheme = localStorage.getItem("theme");
-
-  if (currentTheme === "light") {
-    document.documentElement.classList.add("light-theme");
-    themeIcon.classList.replace("fa-moon", "fa-sun");
-  }
-
-  // 2. Butona tıklandığında çalışacak olay
   themeToggleBtn.addEventListener("click", () => {
-    document.documentElement.classList.toggle("light-theme");
-
-    if (document.documentElement.classList.contains("light-theme")) {
-      themeIcon.classList.replace("fa-moon", "fa-sun");
-      localStorage.setItem("theme", "light");
-    } else {
-      themeIcon.classList.replace("fa-sun", "fa-moon");
-      localStorage.setItem("theme", "dark");
-    }
+    const isLight = document.documentElement.classList.toggle("light-theme");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+    applyThemeUI(isLight);
   });
 }
 
@@ -476,6 +500,62 @@ function initMobileNavScroll() {
         link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 100);
     }
+  });
+}
+
+// ===== MEDIUM POSTS (RSS) =====
+const MEDIUM_FEED = "https://medium.com/feed/@bariscoskun441";
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+async function initMediumPosts() {
+  const container = document.getElementById("medium-posts");
+  if (!container) return;
+
+  try {
+    const res = await fetch(
+      `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(MEDIUM_FEED)}`
+    );
+    if (!res.ok) return;
+    const data = await res.json();
+    const items = (data.items || []).slice(0, 3);
+    if (!items.length) return; // Yazı yoksa "Yakında" kartı kalır
+
+    const locale = isEnglishPage ? "en-US" : "tr-TR";
+    const readLabel = isEnglishPage ? "Read" : "Oku";
+
+    container.innerHTML = items
+      .map((item) => {
+        const text = new DOMParser()
+          .parseFromString(
+            (item.description || item.content || "").replace(/<\/(p|h[1-6]|li|blockquote|figure)>/gi, " $&"),
+            "text/html"
+          )
+          .body.textContent.replace(/\s+/g, " ").trim();
+        const excerpt = text.length > 140 ? `${text.slice(0, 140).trim()}…` : text;
+        const date = new Date((item.pubDate || "").replace(" ", "T"));
+        const dateStr = isNaN(date) ? "" : date.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+        const link = /^https:\/\/([a-z0-9-]+\.)*medium\.com\//i.test(item.link) ? item.link : "https://medium.com/@bariscoskun441";
+        return `
+          <a class="post-card is-visible" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">
+            <span class="post-meta">${escapeHTML(dateStr)}</span>
+            <h3>${escapeHTML(item.title || "")}</h3>
+            <p>${escapeHTML(excerpt)}</p>
+            <span class="post-link">${readLabel} ${icon("arrow-up-right-from-square")}</span>
+          </a>`;
+      })
+      .join("");
+  } catch (err) {
+    // Ağ hatasında varsayılan kart görünür kalır
+  }
+}
+
+// ===== FOOTER YEAR =====
+function initFooterYear() {
+  document.querySelectorAll(".footer-year").forEach((el) => {
+    el.textContent = new Date().getFullYear();
   });
 }
 
@@ -506,12 +586,13 @@ window.addEventListener("load", () => {
   // Nav transition replay (re-triggers animations on nav click)
   initNavTransitions();
 
-  // Clipboard email + mailto hybrid
-  initClipboardEmail();
-
   // Contact form (Formspree)
   initContactForm();
 
   // Mobile nav auto-scroll
   initMobileNavScroll();
+
+  // Footer year & Medium posts
+  initFooterYear();
+  initMediumPosts();
 });
