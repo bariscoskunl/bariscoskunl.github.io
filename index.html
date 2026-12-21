@@ -16,8 +16,8 @@
     </script>
     <meta charset="UTF-8" />
     <script>
-      if (localStorage.getItem("theme") === "light") {
-        document.documentElement.classList.add("light-theme");
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-theme");
       }
     </script>
     <meta
@@ -39,7 +39,7 @@
       hreflang="x-default"
       href="https://bariscoskun.tech/"
     />
-    <meta name="theme-color" content="#0a0a12" />
+    <meta name="theme-color" content="#F3EFE6" />
 
     <!-- ========================================== -->
     <!-- OPEN GRAPH / SEO / SOSYAL MEDYA ETİKETLERİ -->
@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -95,10 +95,8 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="bg-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-
     <div class="main-container">
-      <nav class="sidebar" aria-label="Ana menü">
+      <nav class="site-header" aria-label="Ana menü">
         <div class="sidebar-top-row">
           <div class="profile-header">
             <h2>Barış Coşkun</h2>
@@ -157,21 +155,24 @@
             ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-pdf"></use></svg> CV İNDİR</a
           >
         </div>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
       </nav>
 
       <main class="content-area">
-        <section id="hero" class="page-section center-flex">
+        <section id="hero" class="page-section">
+          <div class="hero-grid">
+          <div class="hero-text">
           <div class="status-badge">
             <span class="dot"></span> İş fırsatlarına açık
           </div>
-          <div class="typing-box">
-            <h1>
-              <span class="sr-only"
-                >Merhaba, Ben Barış, Yazılım Geliştiricisiyim.</span
-              >
-              <span id="typing-text" aria-hidden="true"></span><span class="cursor" aria-hidden="true">|</span>
-            </h1>
-          </div>
+          <h1 class="hero-title">
+            Sağlam, sade ve <em>uzun ömürlü</em> yazılımlar kuruyorum.
+          </h1>
+          <p class="hero-lead">
+            Merhaba, ben Barış. C# ve .NET ile katmanlı, test edilebilir
+            API'ler geliştiriyorum. İşimde yapay zekâyı aktif kullanıyor,
+            LLM'ler için MCP sunucuları ve araçlar kuruyorum.
+          </p>
 
           <div class="hero-cta">
             <a href="#iletisim" class="btn-primary"
@@ -216,10 +217,34 @@
             ></a>
           </div>
 
-          <a href="#hakkimda" class="scroll-indicator">
-            <p>Aşağı Kaydır</p>
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-down-long"></use></svg>
-          </a>
+          </div>
+          <div class="hero-visual">
+            <figure class="hero-photo">
+                <picture>
+                  <source srcset="assets/avatar.webp" type="image/webp" />
+                  <img
+                    src="assets/avatar.jpg"
+                    alt="Barış Coşkun"
+                    class="hero-avatar"
+                    width="400"
+                    height="400"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </picture>
+              <figcaption>Barış Coşkun · Antalya</figcaption>
+            </figure>
+            <div class="code-card" aria-hidden="true">
+              <div class="code-tab">Baris.cs</div>
+<pre><code><span class="k">var</span> baris = <span class="k">new</span> <span class="t">Developer</span>
+{
+    Stack = [<span class="s">"C#"</span>, <span class="s">".NET"</span>, <span class="s">"SQL"</span>],
+    AI = [<span class="s">"Claude"</span>, <span class="s">"MCP"</span>],
+    OpenToWork = <span class="k">true</span>
+};</code></pre>
+            </div>
+          </div>
+          </div>
           <!-- STATS -->
           <div class="stats-row">
             <div class="stat-item">
@@ -241,22 +266,17 @@
           </div>
         </section>
 
+        <div class="tech-marquee" role="img" aria-label="Kullandığım teknolojiler: C#, .NET 8, ASP.NET Core, Web API, Entity Framework Core, SQL Server, LINQ, JWT, Identity, xUnit, Moq, Clean Architecture, Swagger, Git, Claude API, MCP, AI Agents">
+          <div class="tech-marquee-track" aria-hidden="true">
+            <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
+            <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
+          </div>
+        </div>
+
         <section id="hakkimda" class="page-section">
           <h1 class="section-title">Hakkımda</h1>
           <div class="about-grid">
             <div class="about-main">
-              <picture>
-                <source srcset="assets/avatar.webp" type="image/webp" />
-                <img
-                  src="assets/avatar.jpg"
-                  alt="Barış Coşkun"
-                  class="main-avatar"
-                  width="180"
-                  height="180"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
               <p>
                 <strong>Backend odaklı</strong> bir yazılım geliştiricisi olarak,
                 kendimi her zaman geliştirmeye ve yeniliklere adapte olmaya
@@ -268,6 +288,18 @@
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#location-dot"></use></svg>
                 Antalya, Türkiye
               </p>
+              <div class="ai-card">
+                <div class="ai-card-head"><span>// ai-workflow</span><span class="ai-card-dot" aria-hidden="true"></span></div>
+                <h3 class="ai-card-title">Yapay zekâ ile geliştirme</h3>
+                <ul class="ai-card-list">
+                  <li><strong>MCP sunucuları:</strong> LLM'lerin bir CRM ürünündeki raporlara, toplantılara ve kayıtlara güvenle erişmesini sağlayan MCP sunucusu (OAuth, yetki kapsamları, istek limiti).</li>
+                  <li><strong>Ajan tabanlı geliştirme:</strong> Claude Code ile paralel ajanlar, alt görevler ve otomatik test &amp; review döngüsü.</li>
+                  <li><strong>AI destekli tasarım:</strong> Yapay zekâyla oluşturulan tasarım sisteminden çalışan React arayüzüne.</li>
+                </ul>
+                <ul class="ai-card-tags" aria-label="Yapay zekâ teknolojileri">
+                  <li>Claude API</li><li>MCP</li><li>Tool Use</li><li>AI Agents</li><li>Prompt Engineering</li>
+                </ul>
+              </div>
             </div>
             <div class="about-features">
               <div class="feature-item">
@@ -304,7 +336,7 @@
           </div>
         </section>
 
-        <section id="projeler" class="page-section">
+        <section id="projeler" class="page-section band-warm">
           <h1 class="section-title">Yetenekler & Projeler</h1>
           <p class="section-slogan">
             Kullandığım teknolojiler ve ürettiğim sistemler.
@@ -427,7 +459,7 @@
           </div>
         </section>
 
-        <section id="hedefler" class="page-section">
+        <section id="hedefler" class="page-section band-ink">
           <h1 class="section-title">Gelecek Hedeflerim</h1>
           <p class="section-slogan">Önümüzdeki dönem için yol haritam.</p>
           <ol class="roadmap">
@@ -511,7 +543,7 @@
           </div>
         </section>
 
-        <section id="iletisim" class="page-section center-flex">
+        <section id="iletisim" class="page-section band-accent">
           <h1 class="section-title">Benimle İletişime Geçin</h1>
           <p class="contact-sub">
             Yeni projeler, iş fırsatları veya sadece teknoloji üzerine sohbet

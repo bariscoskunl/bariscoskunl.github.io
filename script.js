@@ -77,33 +77,6 @@ function icon(name, extraClass = "") {
 
 const isEnglishPage = document.documentElement.lang === "en";
 
-// ===== TYPING EFFECT =====
-const phraseTR = "Merhaba, Ben Barış, Yazılım Geliştiricisiyim.";
-const phraseEN = "Hi, I'm Barış, a Software Developer.";
-
-const textElementTR = document.getElementById("typing-text");
-const textElementEN = document.getElementById("typing-text-en");
-
-// Reserve the final height of the typed headline so content below doesn't jump
-function reserveTypingHeight(element, phrase) {
-  const box = element && element.closest(".typing-box");
-  if (!box) return;
-  element.textContent = phrase;
-  box.style.minHeight = `${box.offsetHeight}px`;
-  element.textContent = "";
-}
-
-function type(element, phrase, index = 0) {
-  if (!element) return;
-
-  if (index < phrase.length) {
-    element.textContent += phrase.charAt(index);
-    setTimeout(() => {
-      type(element, phrase, index + 1);
-    }, 70);
-  }
-}
-
 // ===== RENDER PROJECTS FROM JSON =====
 function renderProjects(projects, gridId) {
   const grid = document.getElementById(gridId);
@@ -116,7 +89,7 @@ function renderProjects(projects, gridId) {
   projects.forEach((project, index) => {
     const chips = (project.chips || []).map((c) => `<li>${c}</li>`).join("");
     const cover = project.image
-      ? `<div class="p-cover"><img src="${project.image}" alt="${project.imageAlt || project.title}" width="800" height="450" loading="lazy" decoding="async" /></div>`
+      ? `<div class="p-cover"><img src="${project.image}" alt="${project.imageAlt || project.title}" width="800" height="450" loading="lazy" decoding="async" /><span class="p-peek" aria-hidden="true">${isTR ? "İncele" : "Explore"} →</span></div>`
       : "";
 
     // Create card
@@ -239,7 +212,7 @@ let scrollObserver = null;
 
 function initScrollAnimations() {
   const targets = document.querySelectorAll(
-    ".about-grid, .feature-item, .p-card, .skill-group, .tech-badge, .stat-item, .contact-form-wrapper, .section-title, .section-slogan, .stats-row, .roadmap-item, .projects-grid, .projects-sub-title, .post-card, .contact-socials, .typing-box, .status-badge, .hero-cta, .hero-socials, .scroll-indicator"
+    ".hero-visual, .about-grid, .feature-item, .p-card, .skill-group, .contact-form-wrapper, .section-title, .section-slogan, .stats-row, .roadmap-item, .projects-sub-title, .post-card, .contact-socials, .status-badge, .hero-title, .hero-lead, .hero-cta, .hero-socials"
   );
 
   targets.forEach((el) => el.classList.add("animate-on-scroll"));
@@ -266,7 +239,7 @@ function initScrollAnimations() {
 // ===== NAV TRANSITION REPLAY =====
 function initNavTransitions() {
   const navLinks = document.querySelectorAll(
-    '.nav-links a, .hero-cta a[href^="#"], .scroll-indicator, .back-to-top'
+    '.nav-links a, .hero-cta a[href^="#"], .back-to-top'
   );
   const contentArea = document.querySelector(".content-area");
   if (!contentArea) return;
@@ -414,26 +387,46 @@ if (contentAreaEl) {
   });
 }
 
-// ===== THEME TOGGLE (Dark/Light) =====
+// ===== HEADER: kaydırınca küçülme + okuma ilerleme çizgisi =====
+const siteHeader = document.querySelector(".site-header");
+const progressBar = document.querySelector(".scroll-progress span");
+
+function updateHeader() {
+  if (!contentAreaEl) return;
+  const top = contentAreaEl.scrollTop;
+  if (siteHeader) siteHeader.classList.toggle("is-scrolled", top > 16);
+  if (progressBar) {
+    const max = contentAreaEl.scrollHeight - contentAreaEl.clientHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? Math.min(top / max, 1) : 0})`;
+  }
+}
+
+if (contentAreaEl) {
+  contentAreaEl.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+}
+
+// ===== THEME TOGGLE (Light/Dark) =====
+// Açık (kâğıt) tema varsayılan; koyu tema .dark-theme sınıfıyla gelir.
 const themeToggleBtn = document.getElementById("theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-function applyThemeUI(isLight) {
+function applyThemeUI(isDark) {
   if (themeToggleBtn) {
     const use = themeToggleBtn.querySelector("use");
-    if (use) use.setAttribute("href", `${ICON_SPRITE}#${isLight ? "sun" : "moon"}`);
+    if (use) use.setAttribute("href", `${ICON_SPRITE}#${isDark ? "sun" : "moon"}`);
   }
-  if (themeColorMeta) themeColorMeta.setAttribute("content", isLight ? "#f0f4fa" : "#0a0a12");
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isDark ? "#171512" : "#F3EFE6");
 }
 
 if (themeToggleBtn) {
   // Tema sınıfı <head> içindeki küçük script ile boyamadan önce uygulanır
-  applyThemeUI(document.documentElement.classList.contains("light-theme"));
+  applyThemeUI(document.documentElement.classList.contains("dark-theme"));
 
   themeToggleBtn.addEventListener("click", () => {
-    const isLight = document.documentElement.classList.toggle("light-theme");
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-    applyThemeUI(isLight);
+    const isDark = document.documentElement.classList.toggle("dark-theme");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    applyThemeUI(isDark);
   });
 }
 
@@ -511,16 +504,6 @@ function initFooterYear() {
 
 // ===== INIT ON LOAD =====
 window.addEventListener("load", () => {
-  // Typing effect
-  if (textElementTR) {
-    reserveTypingHeight(textElementTR, phraseTR);
-    type(textElementTR, phraseTR);
-  }
-  if (textElementEN) {
-    reserveTypingHeight(textElementEN, phraseEN);
-    type(textElementEN, phraseEN);
-  }
-
   // Render projects from JSON
   const gridTR = document.getElementById("projects-grid-tr");
   const gridEN = document.getElementById("projects-grid-en");
