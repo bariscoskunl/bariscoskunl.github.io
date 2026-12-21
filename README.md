@@ -8,8 +8,11 @@ GitHub Pages üzerinde %100 statik (serverless) çalışan, HTML5 / CSS3 / Vanil
 
 ## ⚡ Mimari & Özellikler
 
-### Performans & Video Loader
-Arka plan videosu (~0.5 MB, 720p) yalnızca masaüstünde, JS ile sonradan yüklenir; mobilde, veri tasarrufu modunda ve `prefers-reduced-motion` durumunda sadece hafif WebP poster (~28 KB) gösterilir. Video yüklenirken CSS `skeleton shimmer` animasyonu devrededir ve `canplaythrough` olduğunda fade-in olur. Profil fotoğrafı ve proje görselleri WebP formatındadır.
+### Arka Plan & Performans
+Arka planda video yerine saf CSS ile çizilen, yavaşça hareket eden "aurora" ışıkları ve ince bir nokta ızgarası vardır (`.bg-aurora`). Ek dosya indirmez, açık/koyu temaya göre renk değiştirir ve `prefers-reduced-motion` açıkken sabit durur. Profil fotoğrafı ve proje görselleri WebP formatındadır.
+
+### Hareket Tercihi
+Site, işletim sisteminin "animasyonları azalt" tercihine (`prefers-reduced-motion`) uyar: bu tercih açıkken kaydırma animasyonları, giriş efektleri ve zıplama kapatılır. Windows'ta bu tercih *Ayarlar > Erişilebilirlik > Görsel efektler > Animasyon efektleri* kapalıyken açık sayılır.
 
 ### SVG İkonlar
 Font Awesome CDN'i yerine yalnızca kullanılan ikonları içeren `assets/icons.svg` sprite dosyası kullanılır (`<svg><use href="assets/icons.svg#github"></use></svg>`). Yeni ikon eklemek için Font Awesome Free SVG'sinden ilgili `<symbol>` dosyaya eklenir.
@@ -50,8 +53,6 @@ Dark / Light mod tercihi `localStorage` ile kalıcıdır ve `<head>` içindeki k
 ├── style.css           # Tasarım, animasyonlar, responsive kurallar
 ├── script.js           # Proje verileri, observer, modal, tema, toast
 └── assets/
-    ├── Background.mp4  # Arka plan videosu (yalnızca masaüstü)
-    ├── poster.webp     # Video poster karesi
     ├── avatar.webp/jpg # Profil fotoğrafı (400x400)
     ├── IMG.jpg         # Profil fotoğrafının orijinali
     ├── icons.svg       # SVG ikon sprite'ı

@@ -104,56 +104,6 @@ function type(element, phrase, index = 0) {
   }
 }
 
-// ===== BACKGROUND VIDEO (desktop only, lazy) =====
-function shouldLoadVideo() {
-  const conn = navigator.connection || {};
-  const smallScreen = window.matchMedia("(max-width: 768px)").matches;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const slowNet = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
-  return !smallScreen && !reducedMotion && !slowNet;
-}
-
-function initVideoFadeIn() {
-  const video = document.getElementById("bg-video");
-  if (!video) return;
-
-  // Mobile / save-data / reduced motion: keep the lightweight poster only
-  if (!shouldLoadVideo() || !video.dataset.src) {
-    video.removeAttribute("autoplay");
-    video.classList.add("video-loaded");
-    document.body.classList.add("video-ready");
-    return;
-  }
-
-  const source = document.createElement("source");
-  source.src = video.dataset.src;
-  source.type = "video/mp4";
-  video.appendChild(source);
-  video.preload = "auto";
-  video.load();
-  const playPromise = video.play();
-  if (playPromise) playPromise.catch(() => {});
-
-  const onVideoReady = () => {
-    video.classList.add("video-loaded");
-    // Hide skeleton shimmer after video fades in
-    setTimeout(() => {
-      document.body.classList.add("video-ready");
-    }, 1200);
-  };
-
-  // If video is already loaded (cached), fire immediately
-  if (video.readyState >= 3) {
-    onVideoReady();
-  } else {
-    video.addEventListener("canplaythrough", onVideoReady, { once: true });
-    // Fallback: if canplaythrough never fires (e.g. mobile), use loadeddata
-    video.addEventListener("loadeddata", () => {
-      setTimeout(onVideoReady, 300);
-    }, { once: true });
-  }
-}
-
 // ===== RENDER PROJECTS FROM JSON =====
 function renderProjects(projects, gridId) {
   const grid = document.getElementById(gridId);
@@ -570,9 +520,6 @@ window.addEventListener("load", () => {
     reserveTypingHeight(textElementEN, phraseEN);
     type(textElementEN, phraseEN);
   }
-
-  // Video fade-in
-  initVideoFadeIn();
 
   // Render projects from JSON
   const gridTR = document.getElementById("projects-grid-tr");
