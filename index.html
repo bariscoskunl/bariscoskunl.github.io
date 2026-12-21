@@ -15,6 +15,11 @@
       gtag("config", "G-8DLHVGF282");
     </script>
     <meta charset="UTF-8" />
+    <script>
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.add("light-theme");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Barış Coşkun | Software Developer</title>
 
@@ -89,7 +94,7 @@
     <link rel="stylesheet" href="style.css" />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
   </head>
   <body>
@@ -165,7 +170,7 @@
       <main class="content-area">
         <section id="hero" class="page-section center-flex">
           <div class="status-badge">
-            <span class="dot"></span> Yeni projelere açık
+            <span class="dot"></span> İş fırsatlarına açık
           </div>
           <div class="typing-box">
             <h1>
@@ -221,7 +226,7 @@
                 decoding="async"
               />
               <p>
-                <strong>24 yaşında</strong> bir yazılım geliştiricisi olarak,
+                <strong>Backend odaklı</strong> bir yazılım geliştiricisi olarak,
                 kendimi her zaman geliştirmeye ve yeniliklere adapte olmaya
                 programladım. Sadece kod yazmakla kalmıyor; verimli,
                 sürdürülebilir ve çözüm odaklı sistemler inşa etme tutkusuyla
@@ -307,7 +312,7 @@
             </div>
 
             <div class="tech-badge">
-              <i class="fa-brands fa-github" style="color: #e2e8f0"></i>
+              <i class="fa-brands fa-github" style="color: var(--text-bright)"></i>
               <span>Git / GitHub</span>
               <span class="tech-level mid">Orta</span>
             </div>
@@ -327,6 +332,24 @@
             <div class="tech-badge">
               <i class="fa-brands fa-js" style="color: #e5c07b"></i>
               <span>JavaScript</span>
+              <span class="tech-level mid">Orta</span>
+            </div>
+
+            <div class="tech-badge">
+              <i class="fa-solid fa-sitemap" style="color: #bb9af7"></i>
+              <span>Clean Architecture</span>
+              <span class="tech-level mid">Orta</span>
+            </div>
+
+            <div class="tech-badge">
+              <i class="fa-solid fa-vial-circle-check" style="color: #4ade80"></i>
+              <span>Unit Test (xUnit)</span>
+              <span class="tech-level mid">Orta</span>
+            </div>
+
+            <div class="tech-badge">
+              <i class="fa-solid fa-file-code" style="color: #85ea2d"></i>
+              <span>Swagger</span>
               <span class="tech-level mid">Orta</span>
             </div>
 
@@ -383,7 +406,7 @@
               <i class="fa-solid fa-pen-nib"></i>
               <h3>İçerik Üretimi</h3>
               <p>
-                Yıl sonuna kadar Medium'da <b>10 teknik makale</b> yayınlamak ve
+                2027 sonuna kadar Medium'da <b>10 teknik makale</b> yayınlamak ve
                 GitHub'a <b>10 tam proje</b> eklemek.
               </p>
             </div>
@@ -449,21 +472,21 @@
                 href="https://www.linkedin.com/in/bariscoskun441/"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="LinkedIn"
+                title="LinkedIn" aria-label="LinkedIn"
                 ><i class="fa-brands fa-linkedin"></i>
               </a>
               <a
                 href="https://github.com/bariscoskunl"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub"
+                title="GitHub" aria-label="GitHub"
                 ><i class="fa-brands fa-github"></i>
               </a>
               <a
                 href="https://medium.com/@bariscoskun441"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Medium"
+                title="Medium" aria-label="Medium"
                 ><i class="fa-brands fa-medium"></i>
               </a>
             </div>

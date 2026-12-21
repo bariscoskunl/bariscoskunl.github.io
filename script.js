@@ -4,24 +4,24 @@ const projectsTR = [
     id: "recipe",
     title: "RecipeShare",
     tag: ".NET 8",
-    description: "Web API tabanlı modern lezzet paylaşım platformu.",
+    description: "Tarif paylaşımı, kullanıcı etkileşimi ve yorum süreçlerini yöneten Web API tabanlı platform.",
     modalTitle: "RecipeShare Detayları",
-    tech: ".NET 8 Web API, Entity Framework Core, SQL Server, JWT, AJAX",
+    tech: ".NET 8, ASP.NET Core Web API, ASP.NET Core MVC, Entity Framework Core, SQL Server, JWT, AJAX, Fetch API, N-Tier Architecture",
     features:
-      "Sayfa yenilenmeden çalışan dinamik yorum sistemi, JWT tabanlı güvenli yetkilendirme ve N-Tier mimari yapısı.",
+      "N-Tier mimari ve gevşek bağlı yapı ile sürdürülebilir backend altyapısı, JWT tabanlı kimlik doğrulama ve yetkilendirme, AJAX ve Fetch API ile sayfa yenilenmeden çalışan dinamik yorum yapısı ve EF Core Code First ile modellenmiş ilişkisel veritabanı.",
     github: "https://github.com/bariscoskunl/RecipeShare",
     btnText: "GitHub'da İncele",
     detailBtnText: "Detayları Gör",
   },
   {
     id: "frej",
-    title: "FrejSnack",
+    title: "Restoran Yönetim Sistemi",
     tag: "ASP.NET Core",
-    description: "Restoran yönetim sistemi ve akıllı raporlama modülü.",
-    modalTitle: "FrejSnack Detayları",
-    tech: "ASP.NET Core 8.0, Repository Pattern, iTextSharp, EPPlus",
+    description: "Menü, ürün, sipariş, kullanıcı ve yönetici işlemlerini uçtan uca yöneten sistem.",
+    modalTitle: "Restoran Yönetim Sistemi Detayları",
+    tech: "ASP.NET Core 8, MVC, Entity Framework Core, SQL Server, Repository Pattern, Identity, Session, iTextSharp, EPPlus",
     features:
-      "PDF ve Excel destekli raporlama modülü, session tabanlı akıllı sepet sistemi ve tam kontrollü yönetici paneli.",
+      "Repository Pattern ile geliştirilebilir backend mimarisi, iTextSharp ve EPPlus ile PDF ve Excel raporlama modülleri, Identity ile kullanıcı doğrulama/yetkilendirme ve Session tabanlı sepet-sipariş akışı.",
     github: "https://github.com/bariscoskunl/RestaurantApp",
     btnText: "GitHub'da İncele",
     detailBtnText: "Detayları Gör",
@@ -33,24 +33,24 @@ const projectsEN = [
     id: "recipe",
     title: "RecipeShare",
     tag: ".NET 8",
-    description: "Modern flavor-sharing platform based on Web API.",
+    description: "Web API-based platform for sharing recipes, user interaction and comments.",
     modalTitle: "RecipeShare Details",
-    tech: ".NET 8 Web API, Entity Framework Core, SQL Server, JWT, AJAX",
+    tech: ".NET 8, ASP.NET Core Web API, ASP.NET Core MVC, Entity Framework Core, SQL Server, JWT, AJAX, Fetch API, N-Tier Architecture",
     features:
-      "Dynamic comment system working without page refresh, secure authorization based on JWT, and N-Tier architecture.",
+      "Maintainable backend built on N-Tier architecture with loose coupling, JWT-based authentication and authorization, a dynamic comment system powered by AJAX and the Fetch API without page reloads, and a relational database modeled with EF Core Code First.",
     github: "https://github.com/bariscoskunl/RecipeShare",
     btnText: "View on GitHub",
     detailBtnText: "View Details",
   },
   {
     id: "frej",
-    title: "FrejSnack",
+    title: "Restaurant Management System",
     tag: "ASP.NET Core",
-    description: "Restaurant management system and smart reporting module.",
-    modalTitle: "FrejSnack Details",
-    tech: "ASP.NET Core 8.0, Repository Pattern, iTextSharp, EPPlus",
+    description: "End-to-end system for managing menus, products, orders, users and admin operations.",
+    modalTitle: "Restaurant Management System Details",
+    tech: "ASP.NET Core 8, MVC, Entity Framework Core, SQL Server, Repository Pattern, Identity, Session, iTextSharp, EPPlus",
     features:
-      "Reporting module with PDF and Excel support, session-based smart cart system, and fully controlled admin panel.",
+      "Extensible backend architecture with the Repository Pattern, PDF and Excel reporting modules with iTextSharp and EPPlus, user authentication/authorization with Identity, and a Session-based cart and order flow.",
     github: "https://github.com/bariscoskunl/RestaurantApp",
     btnText: "View on GitHub",
     detailBtnText: "View Details",
@@ -59,16 +59,25 @@ const projectsEN = [
 
 // ===== TYPING EFFECT =====
 const phraseTR = "Merhaba, Ben Barış, Yazılım Geliştiricisiyim.";
-const phraseEN = "Hi, I am Barış, I am a Software Developer.";
+const phraseEN = "Hi, I'm Barış, a Software Developer.";
 
 const textElementTR = document.getElementById("typing-text");
 const textElementEN = document.getElementById("typing-text-en");
+
+// Reserve the final height of the typed headline so content below doesn't jump
+function reserveTypingHeight(element, phrase) {
+  const box = element && element.closest(".typing-box");
+  if (!box) return;
+  element.textContent = phrase;
+  box.style.minHeight = `${box.offsetHeight}px`;
+  element.textContent = "";
+}
 
 function type(element, phrase, index = 0) {
   if (!element) return;
 
   if (index < phrase.length) {
-    element.innerHTML += phrase.charAt(index);
+    element.textContent += phrase.charAt(index);
     setTimeout(() => {
       type(element, phrase, index + 1);
     }, 70);
@@ -130,10 +139,13 @@ function renderProjects(projects, gridId) {
     const modal = document.createElement("div");
     modal.id = `modal-${project.id}`;
     modal.className = "modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", `modal-${project.id}-title`);
     modal.innerHTML = `
       <div class="modal-content">
         <button type="button" class="close" data-modal-close="modal-${project.id}" aria-label="${closeLabel}">&times;</button>
-        <h2>${project.modalTitle}</h2>
+        <h2 id="modal-${project.id}-title">${project.modalTitle}</h2>
         <p><strong>${isTR ? "Teknolojiler" : "Technologies"}:</strong> ${project.tech}</p>
         <p><strong>${isTR ? "Özellikler" : "Features"}:</strong> ${project.features}</p>
         <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="cv-btn">
@@ -146,12 +158,24 @@ function renderProjects(projects, gridId) {
 }
 
 // ===== MODAL OPEN / CLOSE =====
+let lastModalTrigger = null;
+
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
   if (modal) {
+    lastModalTrigger = document.activeElement;
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    const closeBtn = modal.querySelector("[data-modal-close]");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
+}
+
+function restoreModalFocus() {
+  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+    lastModalTrigger.focus({ preventScroll: true });
+  }
+  lastModalTrigger = null;
 }
 
 function closeModal(modalId) {
@@ -159,6 +183,7 @@ function closeModal(modalId) {
   if (modal) {
     modal.classList.remove("is-open");
     document.body.style.overflow = "auto";
+    restoreModalFocus();
   }
 }
 
@@ -182,6 +207,7 @@ document.addEventListener("click", (e) => {
   if (e.target.classList.contains("modal") && e.target.classList.contains("is-open")) {
     e.target.classList.remove("is-open");
     document.body.style.overflow = "auto";
+    restoreModalFocus();
   }
 });
 
@@ -189,10 +215,12 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     const openModals = document.querySelectorAll(".modal.is-open");
+    if (!openModals.length) return;
     openModals.forEach((modal) => {
       modal.classList.remove("is-open");
     });
     document.body.style.overflow = "auto";
+    restoreModalFocus();
   }
 });
 
@@ -417,15 +445,15 @@ if (themeToggleBtn) {
   const currentTheme = localStorage.getItem("theme");
 
   if (currentTheme === "light") {
-    document.body.classList.add("light-theme");
+    document.documentElement.classList.add("light-theme");
     themeIcon.classList.replace("fa-moon", "fa-sun");
   }
 
   // 2. Butona tıklandığında çalışacak olay
   themeToggleBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
+    document.documentElement.classList.toggle("light-theme");
 
-    if (document.body.classList.contains("light-theme")) {
+    if (document.documentElement.classList.contains("light-theme")) {
       themeIcon.classList.replace("fa-moon", "fa-sun");
       localStorage.setItem("theme", "light");
     } else {
@@ -454,8 +482,14 @@ function initMobileNavScroll() {
 // ===== INIT ON LOAD =====
 window.addEventListener("load", () => {
   // Typing effect
-  if (textElementTR) type(textElementTR, phraseTR);
-  if (textElementEN) type(textElementEN, phraseEN);
+  if (textElementTR) {
+    reserveTypingHeight(textElementTR, phraseTR);
+    type(textElementTR, phraseTR);
+  }
+  if (textElementEN) {
+    reserveTypingHeight(textElementEN, phraseEN);
+    type(textElementEN, phraseEN);
+  }
 
   // Video fade-in
   initVideoFadeIn();

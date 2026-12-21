@@ -189,10 +189,11 @@ body {
 
 .cv-btn { display: block; text-align: center; text-decoration: none; padding: 12px; border: 1px solid var(--accent); border-radius: 12px; color: var(--accent); font-weight: bold; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; font-size: 0.85rem; background: rgba(122, 162, 247, 0.05); }
 .cv-btn:hover { background: var(--accent); color: #000; }
+.cv-btn i { margin-right: 6px; }
 .mobile-cv-btn { display: none; } /* Masaüstünde görünmez */
 
 /* Özel ve İnce Scrollbar */
-.content-area { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 50px; scroll-behavior: smooth; }
+.content-area { position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 50px; scroll-behavior: smooth; }
 .content-area::-webkit-scrollbar { width: 6px; }
 .content-area::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 10px; }
 .content-area::-webkit-scrollbar-thumb { background: rgba(122, 162, 247, 0.3); border-radius: 10px; }
@@ -483,7 +484,7 @@ body {
     background: none; border: none; padding: 0; line-height: 1; font-family: inherit;
 }
 .close:hover { color: #ff4d4d; transform: scale(1.15); }
-.modal-content h2 { color: var(--accent); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; transition: color 0.3s ease; }
+.modal-content h2 { color: var(--accent); margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; transition: color 0.3s ease; }
 .modal-content p { margin: 15px 0; color: var(--text-dim); line-height: 1.6; font-size: 1.05rem; transition: color 0.3s ease; }
 .modal-content strong { color: var(--text-bright); transition: color 0.3s ease; }
 .modal-content .cv-btn { margin-top: 25px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: auto; padding: 10px 25px; }
@@ -859,8 +860,11 @@ body {
         margin-top: 24px;
     }
 
-    /* 15. Stats Mobil */
+    /* 15. Stats Mobil (2x2) */
     .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
         gap: 8px;
         margin-top: 24px;
     }
