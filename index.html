@@ -96,10 +96,11 @@
   </head>
   <body>
     <div class="main-container">
+      <a href="#icerik" class="skip-link">İçeriğe geç</a>
       <nav class="site-header" aria-label="Ana menü">
         <div class="sidebar-top-row">
           <div class="profile-header">
-            <h2>Barış Coşkun</h2>
+            <p class="site-name">Barış Coşkun</p>
             <span class="role-main">Software Developer</span>
             <span class="role-sub">Backend</span>
           </div>
@@ -120,7 +121,7 @@
 
         <ul class="nav-links">
           <li>
-            <a href="#hero" class="active"
+            <a href="#hero" class="active" aria-current="location"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg> Ana Sayfa</a
             >
           </li>
@@ -158,7 +159,7 @@
         <div class="scroll-progress" aria-hidden="true"><span></span></div>
       </nav>
 
-      <main class="content-area">
+      <main id="icerik" class="content-area" tabindex="-1">
         <section id="hero" class="page-section">
           <div class="hero-grid">
           <div class="hero-text">
@@ -229,6 +230,7 @@
                     width="400"
                     height="400"
                     loading="eager"
+                    fetchpriority="high"
                     decoding="async"
                   />
                 </picture>
@@ -266,15 +268,19 @@
           </div>
         </section>
 
-        <div class="tech-marquee" role="img" aria-label="Kullandığım teknolojiler: C#, .NET 8, ASP.NET Core, Web API, Entity Framework Core, SQL Server, LINQ, JWT, Identity, xUnit, Moq, Clean Architecture, Swagger, Git, Claude API, MCP, AI Agents">
+        <div class="tech-marquee">
+          <p class="sr-only">Kullandığım teknolojiler: C#, .NET 8, ASP.NET Core, Web API, Entity Framework Core, SQL Server, LINQ, JWT, Identity, xUnit, Moq, Clean Architecture, Swagger, Git, Claude API, MCP, AI Agents</p>
           <div class="tech-marquee-track" aria-hidden="true">
             <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
             <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
           </div>
+          <button type="button" class="marquee-toggle" title="Animasyonu duraklat" aria-label="Animasyonu duraklat">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"></use></svg>
+          </button>
         </div>
 
         <section id="hakkimda" class="page-section">
-          <h1 class="section-title">Hakkımda</h1>
+          <h2 class="section-title">Hakkımda</h2>
           <div class="about-grid">
             <div class="about-main">
               <p>
@@ -337,7 +343,7 @@
         </section>
 
         <section id="projeler" class="page-section band-warm">
-          <h1 class="section-title">Yetenekler & Projeler</h1>
+          <h2 class="section-title">Yetenekler & Projeler</h2>
           <p class="section-slogan">
             Kullandığım teknolojiler ve ürettiğim sistemler.
           </p>
@@ -478,7 +484,7 @@
         </section>
 
         <section id="hedefler" class="page-section band-ink">
-          <h1 class="section-title">Gelecek Hedeflerim</h1>
+          <h2 class="section-title">Gelecek Hedeflerim</h2>
           <p class="section-slogan">Önümüzdeki dönem için yol haritam.</p>
           <ol class="roadmap">
             <li class="roadmap-item">
@@ -562,7 +568,7 @@
         </section>
 
         <section id="iletisim" class="page-section band-accent">
-          <h1 class="section-title">Benimle İletişime Geçin</h1>
+          <h2 class="section-title">Benimle İletişime Geçin</h2>
           <p class="contact-sub">
             Yeni projeler, iş fırsatları veya sadece teknoloji üzerine sohbet
             etmek için mesaj atabilirsiniz.
@@ -581,7 +587,7 @@
                   type="text"
                   id="contact-name"
                   name="name"
-                  placeholder="Adınızı yazın..."
+                  placeholder="Adınızı yazın…"
                   autocomplete="name"
                   required
                 />
@@ -603,7 +609,7 @@
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Mesajınızı buraya yazın..."
+                  placeholder="Mesajınızı buraya yazın…"
                   rows="5"
                   required
                 ></textarea>
@@ -612,6 +618,7 @@
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper-plane"></use></svg> Mesaj Gönder
               </button>
             </form>
+            <p id="form-error" class="form-error" role="alert"></p>
           </div>
 
           <div class="contact-socials">

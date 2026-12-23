@@ -96,10 +96,11 @@
   </head>
   <body>
     <div class="main-container">
+      <a href="#icerik" class="skip-link">Skip to content</a>
       <nav class="site-header" aria-label="Main menu">
         <div class="sidebar-top-row">
           <div class="profile-header">
-            <h2>Barış Coşkun</h2>
+            <p class="site-name">Barış Coşkun</p>
             <span class="role-main">Software Developer</span>
             <span class="role-sub">Backend</span>
           </div>
@@ -120,7 +121,7 @@
 
         <ul class="nav-links">
           <li>
-            <a href="#hero" class="active"
+            <a href="#hero" class="active" aria-current="location"
               ><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg> Home</a
             >
           </li>
@@ -158,7 +159,7 @@
         <div class="scroll-progress" aria-hidden="true"><span></span></div>
       </nav>
 
-      <main class="content-area">
+      <main id="icerik" class="content-area" tabindex="-1">
         <section id="hero" class="page-section">
           <div class="hero-grid">
           <div class="hero-text">
@@ -226,6 +227,7 @@
                     width="400"
                     height="400"
                     loading="eager"
+                    fetchpriority="high"
                     decoding="async"
                   />
                 </picture>
@@ -263,15 +265,19 @@
           </div>
         </section>
 
-        <div class="tech-marquee" role="img" aria-label="Technologies I use: C#, .NET 8, ASP.NET Core, Web API, Entity Framework Core, SQL Server, LINQ, JWT, Identity, xUnit, Moq, Clean Architecture, Swagger, Git, Claude API, MCP, AI Agents">
+        <div class="tech-marquee">
+          <p class="sr-only">Technologies I use: C#, .NET 8, ASP.NET Core, Web API, Entity Framework Core, SQL Server, LINQ, JWT, Identity, xUnit, Moq, Clean Architecture, Swagger, Git, Claude API, MCP, AI Agents</p>
           <div class="tech-marquee-track" aria-hidden="true">
             <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
             <div class="tech-marquee-group"><span>C#</span><span>.NET 8</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework Core</span><span>SQL Server</span><span>LINQ</span><span>JWT</span><span>Identity</span><span>xUnit</span><span>Moq</span><span>Clean Architecture</span><span>Swagger</span><span>Git</span><span>Claude API</span><span>MCP</span><span>AI Agents</span></div>
           </div>
+          <button type="button" class="marquee-toggle" title="Pause animation" aria-label="Pause animation">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pause"></use></svg>
+          </button>
         </div>
 
         <section id="hakkimda" class="page-section">
-          <h1 class="section-title">About Me</h1>
+          <h2 class="section-title">About Me</h2>
           <div class="about-grid">
             <div class="about-main">
               <p>
@@ -333,7 +339,7 @@
         </section>
 
         <section id="projeler" class="page-section band-warm">
-          <h1 class="section-title">Skills & Projects</h1>
+          <h2 class="section-title">Skills & Projects</h2>
           <p class="section-slogan">Technologies I use and systems I build.</p>
 
           <div class="skill-groups">
@@ -472,7 +478,7 @@
         </section>
 
         <section id="hedefler" class="page-section band-ink">
-          <h1 class="section-title">Future Goals</h1>
+          <h2 class="section-title">Future Goals</h2>
           <p class="section-slogan">My roadmap for the period ahead.</p>
           <ol class="roadmap">
             <li class="roadmap-item">
@@ -556,7 +562,7 @@
         </section>
 
         <section id="iletisim" class="page-section band-accent">
-          <h1 class="section-title">Get in Touch</h1>
+          <h2 class="section-title">Get in Touch</h2>
           <p class="contact-sub">
             You can contact me for new projects, job opportunities, or just to
             chat about technology.
@@ -575,7 +581,7 @@
                   type="text"
                   id="contact-name"
                   name="name"
-                  placeholder="Your name..."
+                  placeholder="Your name…"
                   autocomplete="name"
                   required
                 />
@@ -597,7 +603,7 @@
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Write your message here..."
+                  placeholder="Write your message here…"
                   rows="5"
                   required
                 ></textarea>
@@ -606,6 +612,7 @@
                 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#paper-plane"></use></svg> Send Message
               </button>
             </form>
+            <p id="form-error" class="form-error" role="alert"></p>
           </div>
 
           <div class="contact-socials">

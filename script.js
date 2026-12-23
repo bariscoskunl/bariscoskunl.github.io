@@ -142,32 +142,27 @@ function renderProjects(projects, gridId) {
 
 // ===== MODAL OPEN / CLOSE =====
 let lastModalTrigger = null;
+const pageContainer = document.querySelector(".main-container");
 
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
-  if (modal) {
-    lastModalTrigger = document.activeElement;
-    modal.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-    const closeBtn = modal.querySelector("[data-modal-close]");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
-  }
+  if (!modal) return;
+  lastModalTrigger = document.activeElement;
+  modal.classList.add("is-open");
+  // Pencere açıkken arkadaki sayfa odaklanamaz, tıklanamaz ve kaydırılamaz
+  if (pageContainer) pageContainer.inert = true;
+  const closeBtn = modal.querySelector("[data-modal-close]");
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
 }
 
-function restoreModalFocus() {
+function closeModal(modal) {
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  if (pageContainer) pageContainer.inert = false;
   if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
     lastModalTrigger.focus({ preventScroll: true });
   }
   lastModalTrigger = null;
-}
-
-function closeModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) {
-    modal.classList.remove("is-open");
-    document.body.style.overflow = "auto";
-    restoreModalFocus();
-  }
 }
 
 // Delegate click events for modals (handles dynamically created elements)
@@ -182,28 +177,20 @@ document.addEventListener("click", (e) => {
   // Close button
   const closeBtn = e.target.closest("[data-modal-close]");
   if (closeBtn) {
-    closeModal(closeBtn.dataset.modalClose);
+    closeModal(document.getElementById(closeBtn.dataset.modalClose));
     return;
   }
 
   // Click on modal backdrop
   if (e.target.classList.contains("modal") && e.target.classList.contains("is-open")) {
-    e.target.classList.remove("is-open");
-    document.body.style.overflow = "auto";
-    restoreModalFocus();
+    closeModal(e.target);
   }
 });
 
 // Close modal with Escape key
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    const openModals = document.querySelectorAll(".modal.is-open");
-    if (!openModals.length) return;
-    openModals.forEach((modal) => {
-      modal.classList.remove("is-open");
-    });
-    document.body.style.overflow = "auto";
-    restoreModalFocus();
+    closeModal(document.querySelector(".modal.is-open"));
   }
 });
 
@@ -237,57 +224,52 @@ function initScrollAnimations() {
 }
 
 // ===== NAV TRANSITION REPLAY =====
+// Kaydırmayı ve adres çubuğunu tarayıcı yönetir (#bölüm, Geri tuşu, Ctrl+tık);
+// burada yalnızca hedef bölümün belirme animasyonu yeniden başlatılır.
 function initNavTransitions() {
   const navLinks = document.querySelectorAll(
     '.nav-links a, .hero-cta a[href^="#"], .back-to-top'
   );
-  const contentArea = document.querySelector(".content-area");
-  if (!contentArea) return;
 
   navLinks.forEach((link) => {
     link.addEventListener("click", (e) => {
-      const targetId = link.getAttribute("href");
-      if (!targetId || !targetId.startsWith("#")) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 
-      e.preventDefault();
+      const targetSection = document.querySelector(link.getAttribute("href"));
+      if (!targetSection || !scrollObserver) return;
 
-      const targetSection = document.querySelector(targetId);
-      if (!targetSection) return;
-
-      // Collect all animatable elements inside the target section (and the section itself)
-      const animatables = [targetSection, ...targetSection.querySelectorAll(".animate-on-scroll")];
-
-      // Reset their animation state
+      const animatables = targetSection.querySelectorAll(".animate-on-scroll");
       animatables.forEach((el) => {
+        scrollObserver.unobserve(el);
         el.classList.remove("is-visible");
       });
 
-      // Scroll within content-area (not window)
-      const targetOffset = targetSection.offsetTop;
-      contentArea.scrollTo({ top: targetOffset, behavior: "smooth" });
-
-      // Re-observe after scroll starts so IntersectionObserver triggers the fade-in
+      // Kaydırma başladıktan sonra yeniden izle
       setTimeout(() => {
-        if (scrollObserver) {
-          animatables.forEach((el) => {
-            scrollObserver.observe(el);
-          });
-        }
+        animatables.forEach((el) => scrollObserver.observe(el));
       }, 300);
     });
   });
 }
 
-// ===== TOAST =====
-function showToast(message) {
-  // Remove existing toast if any
-  const existingToast = document.querySelector(".toast-notification");
-  if (existingToast) existingToast.remove();
+// Geri / İleri tuşlarında da ilgili bölüme git (sayfa değil .content-area kayar)
+function scrollToHash() {
+  const target = document.getElementById(location.hash.slice(1) || "hero");
+  if (target) target.scrollIntoView();
+}
+window.addEventListener("hashchange", scrollToHash);
 
+// ===== TOAST =====
+// Ekran okuyucular duyurabilsin diye canlı bölge sayfada baştan hazır durur
+const toastRegion = document.createElement("div");
+toastRegion.setAttribute("role", "status");
+document.body.appendChild(toastRegion);
+
+function showToast(message) {
   const toast = document.createElement("div");
   toast.className = "toast-notification";
   toast.innerHTML = `${icon("circle-check")} ${message}`;
-  document.body.appendChild(toast);
+  toastRegion.replaceChildren(toast);
 
   // Trigger animation
   requestAnimationFrame(() => {
@@ -296,11 +278,11 @@ function showToast(message) {
     });
   });
 
-  // Auto-hide after 2.5s
+  // Auto-hide after 5s
   setTimeout(() => {
     toast.classList.remove("is-visible");
     setTimeout(() => toast.remove(), 400);
-  }, 2500);
+  }, 5000);
 }
 
 // ===== CONTACT FORM HANDLING (Formspree) =====
@@ -311,14 +293,19 @@ function initContactForm() {
   const isEN = document.documentElement.lang === "en";
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
+  const formError = document.getElementById("form-error");
+  const setError = (message) => {
+    if (formError) formError.textContent = message;
+  };
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    setError("");
 
     // Disable button & show loading
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `${icon("spinner", "icon-spin")} ${isEN ? "Sending..." : "Gönderiliyor..."}`;
+      submitBtn.innerHTML = `${icon("spinner", "icon-spin")} ${isEN ? "Sending…" : "Gönderiliyor…"}`;
     }
 
     const formData = new FormData(form);
@@ -333,22 +320,22 @@ function initContactForm() {
       if (response.ok) {
         showToast(
           isEN
-            ? "✓ Message sent successfully!"
-            : "✓ Mesajınız başarıyla gönderildi!"
+            ? "Message sent successfully!"
+            : "Mesajınız başarıyla gönderildi!"
         );
         form.reset();
       } else {
-        showToast(
+        setError(
           isEN
-            ? "✗ Failed to send. Please try again."
-            : "✗ Gönderilemedi. Lütfen tekrar deneyin."
+            ? "Your message was not sent. Try again, or message me on LinkedIn."
+            : "Mesajınız gönderilemedi. Tekrar deneyin ya da LinkedIn'den yazın."
         );
       }
     } catch (error) {
-      showToast(
+      setError(
         isEN
-          ? "✗ Network error. Please try again."
-          : "✗ Bağlantı hatası. Lütfen tekrar deneyin."
+          ? "Could not connect. Check your internet connection and try again."
+          : "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin."
       );
     } finally {
       if (submitBtn) {
@@ -361,30 +348,50 @@ function initContactForm() {
 
 // ===== SCROLL SPY — Active Nav Link =====
 const sections = document.querySelectorAll(".page-section");
+const navList = document.querySelector(".nav-links");
 const navLinksAll = document.querySelectorAll(".nav-links a");
 const contentAreaEl = document.querySelector(".content-area");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let activeSectionId = "hero";
 
-if (contentAreaEl) {
-  contentAreaEl.addEventListener("scroll", () => {
-    let current = "";
+function setActiveNav(id) {
+  if (!id || id === activeSectionId) return;
+  activeSectionId = id;
 
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
+  navLinksAll.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${id}`;
+    link.classList.toggle("active", isActive);
+    if (!isActive) {
+      link.removeAttribute("aria-current");
+      return;
+    }
+    link.setAttribute("aria-current", "location");
 
-      // Ekranda hangi bölümün ağırlıklı olduğunu hesaplar
-      if (contentAreaEl.scrollTop >= sectionTop - sectionHeight / 3) {
-        current = section.getAttribute("id");
-      }
-    });
-
-    navLinksAll.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href").includes(current)) {
-        link.classList.add("active");
-      }
+    // Mobilde yatay kayan menüde aktif bağlantıyı ortala
+    const navRect = navList.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    navList.scrollBy({
+      left: linkRect.left + linkRect.width / 2 - (navRect.left + navRect.width / 2),
+      behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   });
+}
+
+function updateActiveNav() {
+  let current = "";
+
+  sections.forEach((section) => {
+    // Ekranda hangi bölümün ağırlıklı olduğunu hesaplar
+    if (contentAreaEl.scrollTop >= section.offsetTop - section.clientHeight / 3) {
+      current = section.id;
+    }
+  });
+
+  setActiveNav(current);
+}
+
+if (contentAreaEl) {
+  contentAreaEl.addEventListener("scroll", updateActiveNav, { passive: true });
 }
 
 // ===== HEADER: kaydırınca küçülme + okuma ilerleme çizgisi =====
@@ -438,19 +445,20 @@ if (themeToggleBtn) {
   });
 }
 
-// ===== MOBILE MENU — Scroll active nav into view =====
-function initMobileNavScroll() {
-  const navContainer = document.querySelector(".nav-links");
-  if (!navContainer) return;
+// ===== TEKNOLOJİ ŞERİDİ: duraklat / başlat =====
+function initMarqueeToggle() {
+  const marquee = document.querySelector(".tech-marquee");
+  const btn = document.querySelector(".marquee-toggle");
+  if (!marquee || !btn) return;
 
-  // On nav click, scroll the clicked link into view within the horizontal nav
-  navContainer.addEventListener("click", (e) => {
-    const link = e.target.closest("a");
-    if (link) {
-      setTimeout(() => {
-        link.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }, 100);
-    }
+  btn.addEventListener("click", () => {
+    const isPaused = marquee.classList.toggle("is-paused");
+    const label = isEnglishPage
+      ? isPaused ? "Play animation" : "Pause animation"
+      : isPaused ? "Animasyonu başlat" : "Animasyonu duraklat";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    btn.querySelector("use").setAttribute("href", `${ICON_SPRITE}#${isPaused ? "play" : "pause"}`);
   });
 }
 
@@ -527,10 +535,14 @@ window.addEventListener("load", () => {
   // Contact form (Formspree)
   initContactForm();
 
-  // Mobile nav auto-scroll
-  initMobileNavScroll();
+  // Marquee pause / play
+  initMarqueeToggle();
 
   // Footer year & Medium posts
   initFooterYear();
   initMediumPosts();
+
+  // Projeler sonradan eklendiği için #bölüm bağlantısıyla gelenleri yeniden hizala
+  if (location.hash) scrollToHash();
+  if (contentAreaEl) updateActiveNav();
 });
