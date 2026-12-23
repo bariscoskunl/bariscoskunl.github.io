@@ -401,8 +401,16 @@ function updateHeader() {
   }
 }
 
+// Menü, kaydırma çubuğu kadar daralan içerikle aynı hizada kalsın
+function syncScrollbarWidth() {
+  if (!contentAreaEl || !siteHeader) return;
+  siteHeader.style.setProperty("--sbw", `${contentAreaEl.offsetWidth - contentAreaEl.clientWidth}px`);
+}
+
 if (contentAreaEl) {
   contentAreaEl.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", syncScrollbarWidth);
+  syncScrollbarWidth();
   updateHeader();
 }
 
