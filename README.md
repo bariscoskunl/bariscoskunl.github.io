@@ -57,7 +57,7 @@ Dark / Light mod tercihi `localStorage` ile kalıcıdır ve `<head>` içindeki k
     ├── IMG.jpg         # Profil fotoğrafının orijinali
     ├── icons.svg       # SVG ikon sprite'ı
     ├── favicon.svg, favicon-32.png, apple-touch-icon.png
-    ├── og-image.png    # Sosyal medya önizleme görseli
+    ├── og-image.png, og-image-en.png  # Sosyal medya önizleme görselleri (TR, EN)
     ├── projects/       # Proje kapak görselleri
     ├── BARIŞ_COŞKUN_CV_TR.pdf
     └── BARIŞ_COŞKUN_CV_EN.pdf
