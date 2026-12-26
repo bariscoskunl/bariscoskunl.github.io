@@ -11,7 +11,7 @@ const projectsTR = [
     modalTitle: "RecipeShare Detayları",
     tech: ".NET 8, ASP.NET Core Web API, ASP.NET Core MVC, Entity Framework Core, SQL Server, JWT, AJAX, Fetch API, N-Tier Architecture",
     features:
-      "N-Tier mimari ve gevşek bağlı yapı ile sürdürülebilir backend altyapısı, JWT tabanlı kimlik doğrulama ve yetkilendirme, AJAX ve Fetch API ile sayfa yenilenmeden çalışan dinamik yorum yapısı ve EF Core Code First ile modellenmiş ilişkisel veritabanı.",
+      "N-Tier mimari ve gevşek bağlı yapı ile sürdürülebilir backend altyapısı, JWT tabanlı kimlik doğrulama ve yetkilendirme, AJAX ve Fetch API ile sayfa yenilenmeden çalışan dinamik yorum yapısı ve EF Core Code First ile modellenmiş ilişkisel veri tabanı.",
     github: "https://github.com/bariscoskunl/RecipeShare",
     btnText: "GitHub'da İncele",
     detailBtnText: "Detayları Gör",
