@@ -346,6 +346,15 @@ p { margin: 0; }
     color: var(--text);
 }
 .hero-title em { font-style: italic; color: var(--accent); }
+.hero-name {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
 .hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 44ch; margin: 24px 0 32px; line-height: 1.6; }
 
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
